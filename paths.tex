@@ -1,4 +1,5 @@
 \section{A certificate along the input order}\label{sec:paths}
+\ReaderFocus{lem:path}%
 
 Consider a list $W_1,\ldots,W_\ell$ of selected blocks in input
 order. A \emph{path} consists of subspaces $U_0,\ldots,U_\ell$
@@ -6,13 +7,15 @@ of $V$ with $U_0=U_\ell=0$ and
 \begin{equation}\label{eq:path}
  U_{i-1}+W_i=U_{i-1}+U_i=W_i+U_i\qquad(1\le i\le\ell).
 \end{equation}
+\ReaderPlate{2}%
 Its width is the maximum cut dimension $\dim U_i$. At a single
 step any two of the three spaces together span the third.
 
-\begin{lemma}\label{lem:path}
+\begin{lemma}[Path criterion for single deletions]\label{lem:path}\uses{eq:path}
 A list admits a path exactly when deleting any one block preserves
 its span.
-\end{lemma}
+\end{lemma}\uses{eq:path}
+\ReaderPlate{3}%
 \begin{proof}
 Along a path the left cut at a block lies in the span of earlier
 blocks by induction from the left. Its right cut lies in the span
@@ -39,9 +42,10 @@ Let $\tau$ be the least dimension of a subspace of $R$ on which
 all these projections remain onto. In coding terms, every vector
 in an erased block must occur in some relation with the survivors.
 
-\begin{lemma}\label{lem:partial}
+\begin{lemma}[Path width at most relation dimension]\label{lem:partial}\uses{eq:path, sec:paths}
 The minimum path width $w$ in any fixed order satisfies $w\le\tau$.
-\end{lemma}
+\end{lemma}\uses{eq:path}
+\ReaderPlate{9}%
 \begin{proof}
 Take a witnessing subspace of relations. Map it to $V$ by summing
 entries through position $i$, and take the image as $U_i$. Each
@@ -56,12 +60,13 @@ can exceed the width, even for an optimal path, as the binary
 example after Proposition~\ref{prop:transport} shows.
 
 \section{How many relations suffice?}\label{sec:width}
+\ReaderFocus{lem:support}%
 
 Write $N_j=(q^j-1)/(q-1)$, the number of points in a vector
 space of dimension $j$. A point here is a one-dimensional subspace.
 Call a robust list \emph{minimal} if no proper sublist is robust.
 
-\begin{theorem}\label{thm:width}
+\begin{theorem}[Upper bounds on path width]\label{thm:width}\uses{sec:question, sec:paths, sec:width}
 For every robust list of rank $r$ with block dimensions at most
 $b$, in every order,
 \[
@@ -73,18 +78,21 @@ For a minimal robust list there is the additional bound
           r\ \ge\ \frac{bN_\tau}{N_b-1/2}-\tau
           \qquad\text{if }\tau\ge b .
 \end{equation}
+\ReaderPlate{7}%
 In particular for $b=1$ some optimum, whenever feasible, has
 width at most
 \[
                    d_*=\max\{d\ge1:2N_d-d\le r\}.
 \]
 \end{theorem}
+\ReaderPlate{6}%
 
 Every optimum can be reduced to a minimal one without increasing
 the cost. The theorem bounds the dimension the algorithm must
 allow. We prove later that the singleton cap is sharp.
 
-\subsection{The dual directions}
+\subsection{The dual directions}\label{sec:3.1}
+\ReaderPlate{11}%
 
 Put $E=R^*$ and let $S_i\subseteq E$ be the image of $W_i^*$
 under the dual of coordinate projection. These spaces span $E$
@@ -108,7 +116,7 @@ entries at the two positions can be cancelled by all the others.
 Dually the rank loss says $S_i\cap S_j\ne0$. Thus every $S_i$
 in a minimal list shares at least one point with another block.
 
-\subsection{A restriction that still needs all the coordinates}
+\subsection{A restriction that still needs all the coordinates}\label{sec:3.2}
 
 Choose a subspace $H\subseteq E$ of smallest dimension for which
 the family $T_i=S_i\cap H$ still needs $\tau$ linear coordinates.
@@ -119,10 +127,11 @@ has kernel contained in that on $\bigoplus_i S_i$. Consequently
                       \sum_i a_i-\dim H\le r.
 \end{equation}
 
-\begin{lemma}\label{lem:support}
+\begin{lemma}[Vectors on which a linear form equals one]\label{lem:support}\uses{sec:3.2}
 Each nonzero linear form $f$ on $H$ takes the value one on at
 least $q^{\tau-1}$ distinct vectors in $\bigcup_i T_i$.
-\end{lemma}
+\end{lemma}\uses{sec:3.2}
+\ReaderPlate{5}%
 \begin{proof}
 On $\ker f$ we can distinguish the vectors within each restricted
 block by a map to $\mathbb F_q^{\tau-1}$, by minimality of $H$.

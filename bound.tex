@@ -1,4 +1,4 @@
-\subsection{Charging a shared point only once}
+\subsection{Charging a shared point only once}\label{sec:3.3}
 
 For the sharper bound, we must count distinct points while paying
 for dimensions. Two difficulties arise. Restriction to $H$ can
@@ -44,7 +44,7 @@ Hence
              \le\frac{N_b-1/2}{b}(r+d).
 \]
 Adding the bound for $N_j$ proves \eqref{eq:paired}. At $b=1$
-this reads $2N_\tau-\tau\le r$.
+this reads $2N_\tau-\tau\le r$.\proves{thm:width}\uses{lem:partial, lem:support, eq:restricted, sec:3.1, sec:3.2}
 \end{proof}
 
 For example, over the binary field with $b=2$ and $r=6$ the
@@ -53,13 +53,13 @@ would need rank at least $2\cdot15/(3-1/2)-4=8$. Thus three
 dimensions suffice here. Section~\ref{sec:extremal} gives a
 matching example.
 
-\begin{corollary}\label{cor:integer}
+\begin{corollary}[Integer form of the rank bound]\label{cor:integer}\uses{sec:paths, sec:width}
 For a minimal list with $\tau\ge b\ge2$, write
 $r+\tau=ub+s$ with $0\le s<b$. Then
 \[
                   N_\tau\le u(N_b-1/2)+N_s.
 \]
-\end{corollary}
+\end{corollary}\uses{eq:outside, sec:3.3}
 \begin{proof}
 Keep the weights $N_a$ for $a<b$ and $N_b-1/2$ for $a=b$.
 The parts $a_i$ for $i\in I$ together with $j$ have total size

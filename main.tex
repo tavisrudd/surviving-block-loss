@@ -8,6 +8,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\input{reader-annotations}
 \title{Minimum-Cost Spanning Families Resilient to One Subspace Loss}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -29,6 +30,8 @@ dimension.
 \end{abstract}
 
 \section{Paying once and losing the whole purchase}\label{sec:question}
+\ReaderFocus{thm:algorithm}%
+\ReaderPlate{1}%
 
 Suppose a supplier offers two independent vectors for a single
 price. A basis can record which vectors it uses, but it says
@@ -49,7 +52,7 @@ offers. Discard zero spaces and write $m$ for the remaining count.
 If none remain, the instance is infeasible. Otherwise let $b$ be
 the maximum block dimension.
 
-\begin{theorem}\label{thm:algorithm}
+\begin{theorem}[Complexity of minimum-cost robust selection]\label{thm:algorithm}\uses{sec:question}
 There is a deterministic algorithm returning a minimum-cost robust
 selection or reporting infeasibility. Put
 \[
@@ -66,7 +69,7 @@ and comparisons on costs of polynomial bit size. For fixed $q,b$
 the bound is $m\,2^{O(r\log(r+1))}$ in these operations.
 Two adjacent layers of at most $S2^r$ retained labels each suffice,
 apart from elimination storage, input and witness records.
-\end{theorem}
+\end{theorem}\uses{thm:width, lem:completion, lem:path, eq:path, sec:4.1, sec:4.2}
 
 \paragraph{What crosses a cut.}
 A relation among selected blocks chooses one vector from each with

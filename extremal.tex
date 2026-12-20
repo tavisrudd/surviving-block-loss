@@ -1,4 +1,5 @@
 \section{How narrow can the cuts be?}\label{sec:extremal}
+\ReaderFocus{thm:sharp}%
 
 A path may seem to have much more freedom than a fixed list of
 relations. At each step it can choose a new basis of the cut.
@@ -6,14 +7,15 @@ The next proposition shows why this freedom saves little once
 the cuts are at least as large as the blocks. We will match local
 parametrizations on each shared cut to recover global relations.
 
-\begin{proposition}\label{prop:transport}
+\begin{proposition}[Comparison of path width and relation dimension]\label{prop:transport}\uses{sec:question, sec:paths}
 Let $b_0$ be the largest dimension actually present in a robust
 list. In every order,
 \[
  \lceil b_0/2\rceil\le w\le\tau\le \max(b_0,w),
 \]
 with the last upper bound increased by one if $q=2$ and $b_0=w$.
-\end{proposition}
+\end{proposition}\uses{lem:partial, eq:path}
+\ReaderPlate{10}%
 \begin{proof}
 The first inequality follows from $W_i\subseteq U_{i-1}+U_i$
 and the second from Lemma~\ref{lem:partial}. Take a narrowest
@@ -73,15 +75,17 @@ with $R$ since the field is binary. The kernel lines correspond
 to placing the same nonzero vector of $H$ in two positions and
 zero in the third. Their generators sum to zero, so $\tau=b+1$.
 
-\subsection{Families that force wide cuts}
+\subsection{Families that force wide cuts}\label{sec:5.1}
+\ReaderPlate{14}%
 
-\begin{theorem}\label{thm:sharp}
+\begin{theorem}[Largest widths of minimal robust lists]\label{thm:sharp}\uses{thm:algorithm, thm:width, sec:paths, sec:width}
 Fix $1\le b\le r$. Among minimal robust lists of rank $r$
 with block dimensions at most $b$, the maximum of $w$ is $d_*$
 for $b=1$. For $b\ge2$ it lies between $\max(b,K-1)$ and $K$.
 The lower examples force the stated widths in every order and
 may be given unit prices.
-\end{theorem}
+\end{theorem}\uses{thm:width, prop:transport, eq:excess, eq:path, sec:3.1}
+\ReaderPlate{13}%
 
 \begin{proof}
 The upper bounds follow from Theorem~\ref{thm:width}.
@@ -163,18 +167,18 @@ one-dimensional gap concerns the best uniform cap for these paths.
 The constructions give no lower bound for algorithms using other
 certificates.
 
-\subsection{When the shared-point bound is exact}
+\subsection{When the shared-point bound is exact}\label{sec:5.2}
 
 The half-point charge in \eqref{eq:paired} predicts the geometry
 of every equality case. Even the restriction to $H$ and the
 choice of $A$ in the proof turn out to be unnecessary at equality.
 
-\begin{corollary}\label{cor:equality}
+\begin{corollary}[Equality case of the rank bound]\label{cor:equality}\uses{eq:paired, sec:3.1, sec:width}
 For a minimal list with $\tau>b\ge2$, equality in
 \eqref{eq:paired} holds exactly when the dual blocks are
 $b$-spaces in pairs meeting in one point, with the unions of
 the pairs partitioning the points of $E$. Then $\tau\ge2b$.
-\end{corollary}
+\end{corollary}\uses{eq:outside, eq:restricted, eq:excess, sec:3.1, sec:3.2, sec:3.3}
 \begin{proof}
 By the averaging estimate in the proof of \eqref{eq:paired},
 the discount is strict below dimension $b$. Equality forces
@@ -200,14 +204,14 @@ two pairs occur. Blocks from different pairs meet trivially,
 giving $\tau\ge2b$.
 \end{proof}
 
-\begin{proposition}\label{prop:paired-threshold}
+\begin{proposition}[Least rank for binary blocks of dimension two]\label{prop:paired-threshold}\uses{sec:paths, sec:width}
 Over the binary field with $b=2$, for every positive multiple
 $t$ of four the least rank of a minimal robust list forcing
 width at least $t$ in every order is
 \[
                     \frac45(2^t-1)-t .
 \]
-\end{proposition}
+\end{proposition}\uses{eq:paired, prop:transport, thm:sharp}
 \begin{proof}
 Since $\tau\ge w$, inequality \eqref{eq:paired} gives the lower
 bound, its right side increasing for $\tau\ge4$.

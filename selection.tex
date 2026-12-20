@@ -1,4 +1,5 @@
 \section{Selecting the blocks}\label{sec:selection}
+\ReaderFocus{sec:4.1}%
 
 The cut records what the next purchase must preserve for recovery.
 A second part of the state records progress toward full rank.
@@ -6,7 +7,8 @@ At a fixed cut we can discard an expensive prefix if every way
 of completing its row list also completes some prefix of no greater cost.
 The replacement may depend on the completion.
 
-\subsection{Generating the next cut}
+\subsection{Generating the next cut}\label{sec:4.1}
+\ReaderPlate{8}%
 
 Use $k=K$ for Theorem~\ref{thm:algorithm}. Whenever a smaller cap
 $k$ suffices for some optimum, substitute it for $K$ in both $S$
@@ -39,7 +41,7 @@ $q^{kb}$ maps since $\dim A\le k$. This gives the bound $D$
 on attempts per purchase. We use reduced row bases to identify
 equal cuts.
 
-\subsection{Keeping the cheapest completions}
+\subsection{Keeping the cheapest completions}\label{sec:4.2}
 
 Fix an ordered basis of each block drawn from its supplied rows.
 A label after processing $i$ blocks consists of the cut $U$,
@@ -67,11 +69,12 @@ the span of the products already retained in that state. Keep the
 actual row list of each retained label, even when elimination
 uses linear combinations of products.
 
-\begin{lemma}\label{lem:completion}
+\begin{lemma}[Preservation of completions at no greater cost]\label{lem:completion}\uses{sec:4.2}
 If a candidate can be completed to a basis at final cut zero,
 some retained label in the same state admits the same suffix
 of transitions and row choices at no greater total cost.
-\end{lemma}
+\end{lemma}\uses{sec:4.1, sec:4.2}
+\ReaderPlate{4}%
 
 \begin{proof}
 Let $z$ be the exterior product of the $r-h$ rows of the suffix.
@@ -86,7 +89,7 @@ come after position $i$, so they incur the same additional cost.
 The nonzero final product guarantees independence at every step.
 \end{proof}
 
-\subsection{Optimization and storage}
+\subsection{Optimization and storage}\label{sec:4.3}
 
 \begin{proof}[Proof of Theorem~\ref{thm:algorithm}]
 If a feasible family exists, Theorem~\ref{thm:width} gives an
